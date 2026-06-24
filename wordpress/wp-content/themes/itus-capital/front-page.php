@@ -3,19 +3,14 @@
  * Template Name: Front Page
  */
 get_header();
-
-// Helper – ACF with fallback
-function itus_f($field, $default = '') {
-    return function_exists('get_field') ? (get_field($field) ?: $default) : $default;
-}
 ?>
 
 <section class="hero" aria-labelledby="hero-heading">
     <div class="container">
-        <h1 id="hero-heading"><?php echo esc_html(itus_f('hero_heading', "An All-Weather Investment Approach Managing Cycles with a Growth Orientation.")); ?></h1>
-        <p><?php echo esc_html(itus_f('hero_paragraph', "We view alpha as a function of superior portfolio construction and managing downside. Our capital sits alongside yours.")); ?></p>
-        <a href="<?php echo esc_url(itus_f('hero_cta_link', '#')); ?>" class="btn-arrow btn-hero">
-            <span><?php echo esc_html(itus_f('hero_cta_text', 'Story Behind Itus')); ?></span>
+        <h1 id="hero-heading"><?php echo esc_html(itus_get_field('hero_heading', "An All-Weather Investment Approach Managing Cycles with a Growth Orientation.")); ?></h1>
+        <p><?php echo esc_html(itus_get_field('hero_paragraph', "We view alpha as a function of superior portfolio construction and managing downside. Our capital sits alongside yours.")); ?></p>
+        <a href="<?php echo esc_url(itus_get_field('hero_cta_link', '#')); ?>" class="btn-arrow btn-hero">
+            <span><?php echo esc_html(itus_get_field('hero_cta_text', 'Story Behind Itus')); ?></span>
             <span class="arrow-circle">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"/>
@@ -36,7 +31,7 @@ function itus_f($field, $default = '') {
             4 => array('number' => 'Macro & Micro', 'label' => 'Integrated investment expertise'),
         );
         foreach (range(1, 4) as $i) {
-            $s = itus_f("stat_{$i}", array());
+            $s = itus_get_field("stat_{$i}", array());
             $num = is_array($s) && !empty($s['number']) ? $s['number'] : $stat_defaults[$i]['number'];
             $lbl = is_array($s) && !empty($s['label']) ? $s['label'] : $stat_defaults[$i]['label'];
             ?>
@@ -58,12 +53,12 @@ function itus_f($field, $default = '') {
                         <rect x="4" y="4" width="16" height="16" rx="2" />
                     </svg>
                 </span>
-                <?php echo esc_html(itus_f('founder_badge', 'Founder Speaks')); ?>
+                <?php echo esc_html(itus_get_field('founder_badge', 'Founder Speaks')); ?>
             </div>
 
             <div class="founder-header">
                 <div class="founder-header-left">
-                    <h2 class="founder-title"><?php echo esc_html(itus_f('founder_title', "In Naveen's Words")); ?></h2>
+                    <h2 class="founder-title"><?php echo esc_html(itus_get_field('founder_title', "In Naveen's Words")); ?></h2>
                     <div class="founder-quote-row">
                         <span class="quote-icon" aria-hidden="true">
                             <svg width="28" height="28" viewBox="0 0 24 24" fill="#173158">
@@ -71,11 +66,11 @@ function itus_f($field, $default = '') {
                                 <path d="M21 11H17.5C17.5 8.5 19 7 21 7V4C17.5 4 14 7 14 11V17H21V11Z"/>
                             </svg>
                         </span>
-                        <p class="quote-text"><?php echo esc_html(itus_f('founder_quote', "The thinking behind the firm — directly from the fund manager.")); ?></p>
+                        <p class="quote-text"><?php echo esc_html(itus_get_field('founder_quote', "The thinking behind the firm — directly from the fund manager.")); ?></p>
                     </div>
                 </div>
-                <a href="<?php echo esc_url(itus_f('founder_profile_link', '#')); ?>" class="btn-profile">
-                    <span><?php echo esc_html(itus_f('founder_profile_text', "Naveen's Profile")); ?></span>
+                <a href="<?php echo esc_url(itus_get_field('founder_profile_link', '#')); ?>" class="btn-profile">
+                    <span><?php echo esc_html(itus_get_field('founder_profile_text', "Naveen's Profile")); ?></span>
                     <span class="arrow-circle">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="12" x2="19" y2="12"/>
@@ -86,8 +81,8 @@ function itus_f($field, $default = '') {
             </div>
 
             <?php
-            $video_img = itus_f('founder_video_image', '');
-            $founder_name = itus_f('founder_name', 'Naveen Chandramohan, Co-founder and Fund Manager');
+            $video_img = itus_get_field('founder_video_image', '');
+            $founder_name = itus_get_field('founder_name', 'Naveen Chandramohan, Co-founder and Fund Manager');
             $bg_style = $video_img ? ' style="background-image:url(' . esc_url($video_img) . ')"' : '';
             ?>
             <div class="video-card" role="img" aria-label="<?php echo esc_attr($founder_name); ?>"<?php echo $bg_style; ?>>
@@ -109,22 +104,22 @@ function itus_f($field, $default = '') {
                         <rect x="4" y="4" width="16" height="16" rx="2" />
                     </svg>
                 </span>
-                <?php echo esc_html(itus_f('chart_badge', 'Co-founder and Fund Manager')); ?>
+                <?php echo esc_html(itus_get_field('chart_badge', 'Co-founder and Fund Manager')); ?>
             </div>
 
             <div class="perf-header">
                 <div class="perf-header-left">
-                    <h2 class="perf-title"><?php echo esc_html(itus_f('chart_title', '₹1 Invested at Inception')); ?></h2>
-                    <p class="perf-desc"><?php echo esc_html(itus_f('chart_description', "Performance since February 2017. Down years included — because honesty is a trust signal.")); ?></p>
+                    <h2 class="perf-title"><?php echo esc_html(itus_get_field('chart_title', '₹1 Invested at Inception')); ?></h2>
+                    <p class="perf-desc"><?php echo esc_html(itus_get_field('chart_description', "Performance since February 2017. Down years included — because honesty is a trust signal.")); ?></p>
                 </div>
                 <div class="perf-legend">
                     <div class="legend-item">
                         <span class="legend-swatch" style="background:#173158;"></span>
-                        <?php echo esc_html(itus_f('chart_company_name', 'ITUS Fund (after fees)')); ?>
+                        <?php echo esc_html(itus_get_field('chart_company_name', 'ITUS Fund (after fees)')); ?>
                     </div>
                     <div class="legend-item">
                         <span class="legend-swatch" style="background:#8B6414;"></span>
-                        <?php echo esc_html(itus_f('chart_index_name', 'Nifty 50 (benchmark)')); ?>
+                        <?php echo esc_html(itus_get_field('chart_index_name', 'Nifty 50 (benchmark)')); ?>
                     </div>
                 </div>
             </div>
@@ -174,7 +169,7 @@ function itus_f($field, $default = '') {
                 </svg>
             </div>
 
-            <p class="chart-note"><?php echo esc_html(itus_f('chart_note', "As at 31 March 2026. Past performance is not indicative of future returns. Full disclosures in Compliance section.")); ?></p>
+            <p class="chart-note"><?php echo esc_html(itus_get_field('chart_note', "As at 31 March 2026. Past performance is not indicative of future returns. Full disclosures in Compliance section.")); ?></p>
         </div>
 
     </div>
@@ -190,13 +185,13 @@ function itus_f($field, $default = '') {
                             <rect x="4" y="4" width="16" height="16" rx="2" />
                         </svg>
                     </span>
-                    <?php echo esc_html(itus_f('insights_badge', 'Insights')); ?>
+                    <?php echo esc_html(itus_get_field('insights_badge', 'Insights')); ?>
                 </div>
-                <h2 id="insights-heading" class="insights-title"><?php echo esc_html(itus_f('insights_heading', "How We Think Through Markets")); ?></h2>
-                <p class="insights-desc"><?php echo esc_html(itus_f('insights_description', "Research is the product experience. A window into our reasoning — the same thinking that drives portfolio decisions.")); ?></p>
+                <h2 id="insights-heading" class="insights-title"><?php echo esc_html(itus_get_field('insights_heading', "How We Think Through Markets")); ?></h2>
+                <p class="insights-desc"><?php echo esc_html(itus_get_field('insights_description', "Research is the product experience. A window into our reasoning — the same thinking that drives portfolio decisions.")); ?></p>
             </div>
-            <a href="<?php echo esc_url(itus_f('insights_view_link', '#')); ?>" class="btn-insights">
-                <span><?php echo esc_html(itus_f('insights_view_text', 'View all Insights')); ?></span>
+            <a href="<?php echo esc_url(itus_get_field('insights_view_link', '#')); ?>" class="btn-insights">
+                <span><?php echo esc_html(itus_get_field('insights_view_text', 'View all Insights')); ?></span>
                 <span class="arrow-circle">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"/>
@@ -216,7 +211,7 @@ function itus_f($field, $default = '') {
                 5 => array('featured' => false, 'date' => 'March 2025', 'title' => 'Content Bytes', 'desc' => 'A 50% drawdown requires a 100% recovery. The asymmetry most investors never account for.'),
             );
             foreach (range(1, 5) as $i) {
-                $card = itus_f("insight_{$i}", array());
+                $card = itus_get_field("insight_{$i}", array());
                 $featured = is_array($card) && isset($card['featured']) ? $card['featured'] : $insight_defaults[$i]['featured'];
                 $date_txt = is_array($card) && !empty($card['date']) ? $card['date'] : $insight_defaults[$i]['date'];
                 $title_txt = is_array($card) && !empty($card['title']) ? $card['title'] : $insight_defaults[$i]['title'];
